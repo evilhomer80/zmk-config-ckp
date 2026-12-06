@@ -7,9 +7,12 @@
 
 
 / {
+    chosen {
+        zmk,physical-layout = &layout_65_iso;
+    };
+
 	macros {
 		func_rgb_change: func_rgb_change {
-			label = "func_rgb_change";
             		compatible = "zmk,behavior-macro";
             		#binding-cells = <0>;
 			
@@ -24,7 +27,6 @@
 		};
 		
 		func_capslock: func_capslock {
-			label = "func_capslock";
 			compatible = "zmk,behavior-macro";
 			#binding-cells = <0>;
 			
@@ -69,3 +71,12 @@
 		};
 	};
 }; 
+
+/* Preserve the encoder response of the original BT65 configuration. */
+&sensors {
+    triggers-per-rotation = <10>;
+};
+
+&encoder_1 { steps = <24>; };
+&encoder_2 { steps = <24>; };
+&encoder_3 { steps = <24>; };
